@@ -1,0 +1,5 @@
+name: "code_security"
+title: "代码安全"
+description: "代码安全审查与威胁建模。编写或审查代码、评估第三方项目能否安装运行、为应用做威胁建模时使用。"
+category: "Work and knowledge"
+include_in_prompt: true
