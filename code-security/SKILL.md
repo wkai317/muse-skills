@@ -5,7 +5,7 @@ description: 代码安全审查与威胁建模。在编写新代码、审查已�
 
 # 代码安全（审查 + 威胁建模）
 
-本技能借鉴 OpenAI 官方技能 security-best-practices 与 security-threat-model 的方法论，为 Muse 改写。只借鉴思路，不复制原文；纯文档，无脚本，不联网执行任何第三方代码。
+本技能借鉴公开的安全编码与威胁建模方法论，改写为适用于任何 AI 智能体的通用版。只借鉴思路，不复制原文；纯文档，无脚本，不联网执行任何第三方代码。
 
 ## 何时触发
 
@@ -93,13 +93,13 @@ description: 代码安全审查与威胁建模。在编写新代码、审查已�
 6. 给缓解措施：每条高风险威胁对应具体措施（改哪、加什么校验、加什么监控），并标注残余风险。
 7. 输出文档：系统概述、信任边界、资产、威胁清单表（威胁、入口、评级、缓解措施）、未覆盖范围与假设。
 
-## 与 Muse 工具和批准机制的适配
+## 与智能体工具和批准机制的适配
 
-- 审查本地代码用 `muse.read` 和 `muse.exec` 只读查看（grep、find、查看依赖清单）；不要为了审查去运行项目本身。
-- 审查 GitHub 仓库优先用 GitHub 连接器的只读工具看文件，不要先克隆再说；确需克隆时克隆到 ~/workspace/ 下的独立目录。
+- 审查本地代码时用只读方式查看文件（读取文件、搜索文本、查看依赖清单）；不要为了审查去运行项目本身。
+- 审查远程仓库时优先用只读方式查看文件，不要先克隆再说；确需克隆时克隆到独立的隔离目录。
 - 运行第三方代码、安装依赖、下载模型属于有外部影响的操作，先向用户说明要运行什么、为什么、风险在哪，取得明确批准后再做；批准只覆盖当次说明的范围。
 - 审查中发现的密钥、令牌只报告位置不复述值；需要用户轮换时明确提醒。
-- 报告写给用户看：先结论、后细节，用 plain language 说明风险对他意味着什么，不堆术语。
+- 报告写给用户看：先结论、后细节，用通俗语言说明风险对他意味着什么，不堆术语。
 - 审查结论要区分「已确认的问题」「待确认的疑点」「未检查的范围」，不要把没查说成没问题。
 
 ## 输出格式
@@ -113,11 +113,3 @@ description: 代码安全审查与威胁建模。在编写新代码、审查已�
 - 未覆盖范围：没查什么、为什么。
 
 威胁建模文档结构见上文威胁建模流程第 7 步。
-
-## Available connectors
-
-- [GitHub](/opt/hatch/connectors/github/CONNECTOR.md) for 只读查看仓库文件、做审查与威胁建模时摸清项目结构。
-
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
-
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.

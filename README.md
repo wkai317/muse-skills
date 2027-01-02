@@ -8,6 +8,8 @@
 
 ### code-security（代码安全）
 
+已在 Agensi 上架：[agensi.io/skills/code-security](https://www.agensi.io/skills/code-security)
+
 在编写代码、审查代码或做威胁建模时触发，主要功能：
 
 - **安全编码最佳实践清单**：输入与注入、身份权限与会话、密钥与敏感数据、网络与接口、依赖与供应链，以及 Python / JavaScript / Go 的语言要点。
